@@ -1,0 +1,31 @@
+name: HiFiNi Signin
+
+on:
+  schedule:
+    # 每天北京时间 09:00 (UTC 01:00) 执行
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+jobs:
+  signin:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: Run signin script
+      env:
+        HIFINI_COOKIE: ${{ secrets.HIFINI_COOKIE }}
+      run: |
+        python main.py
+
